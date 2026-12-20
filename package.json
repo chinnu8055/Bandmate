@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0"
+  }
+}

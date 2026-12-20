@@ -13,12 +13,13 @@ export function errorHandler(error, _req, res, _next) {
 
   res.status(status).json({
     status: "error",
-    message:
-      status === 500
-        ? "Internal server error"
-        : status === 409
+    message: status === 500
+      ? "Internal server error"
+      : error.code === 11000 && error.keyPattern?.email
         ? "Unable to create an account with those details"
-          : error.message,
+        : error.code === 11000
+          ? "A duplicate request already exists"
+        : error.message,
     ...(error.details ? { details: error.details } : {}),
   });
 }
