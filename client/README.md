@@ -12,6 +12,8 @@ BandMate is a responsive React client for the musician and band collaboration AP
 
 From the repository root, the equivalent verification commands are `npm --prefix client run lint` and `npm --prefix client run build`.
 
+For the Vercel frontend project, set `VITE_API_BASE_URL` to the deployed backend API URL, including `/api` (for example, `https://bandmate-api.vercel.app/api`). This is a Vite build-time variable, so rebuild and redeploy after changing it. Configure the backend's `CLIENT_URL` to the frontend origin.
+
 ## Frontend architecture
 
 - `src/api/client.js` creates the shared Axios client, reads `VITE_API_BASE_URL`, attaches the saved bearer JWT, and clears the local session and dispatches a session-expired event on API `401` responses.

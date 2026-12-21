@@ -11,7 +11,11 @@ const app = express();
 app.use(
   cors({
     origin: (origin, callback) => {
-      callback(null, origin === "http://localhost:5173");
+      const allowedOrigins = [
+        "http://localhost:5173",
+        process.env.CLIENT_URL?.replace(/\/$/, ""),
+      ].filter(Boolean);
+      callback(null, allowedOrigins.includes(origin));
     },
   }),
 );

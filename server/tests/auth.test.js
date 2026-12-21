@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import request from "supertest";
 import app from "../server.js";
+import { connectDB } from "../config/db.js";
 import { requireRole } from "../middleware/authMiddleware.js";
 import { loginRateLimit } from "../middleware/loginRateLimit.js";
 import User from "../models/User.js";
@@ -35,6 +36,14 @@ async function registerUser(overrides = {}) {
     ...overrides,
   });
 }
+
+test("connectDB reuses an existing isolated test database connection", async (t) => {
+  const connect = t.mock.method(mongoose, "connect");
+
+  assert.equal(await connectDB(), mongoose);
+  assert.equal(mongoose.connection.readyState, 1);
+  assert.equal(connect.mock.callCount(), 0);
+});
 
 test("registration creates a hashed-password user and returns a safe JWT profile", async () => {
   const response = await registerUser({

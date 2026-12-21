@@ -6,6 +6,8 @@ The API uses Express routers and controllers, a Mongoose `User` model, and share
 
 Registration and login return a signed JWT and a safe user object. Send that token on authenticated requests as `Authorization: Bearer <token>`. JWT signing uses `JWT_SECRET` and optional `JWT_EXPIRES_IN` (defaults to `1h`). Copy `.env.example` to `.env` and configure `MONGODB_URI` and a long random JWT secret before starting the server.
 
+For Vercel, configure `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL` as backend environment variables. `CLIENT_URL` is the deployed frontend origin; the API also permits `http://localhost:5173` for local development. Database-backed routes connect on demand and reuse an existing Mongoose connection across warm serverless invocations; `/api/health` does not require MongoDB.
+
 Login is limited to 10 attempts per IP per 15-minute window in this server process; excess requests return `429` and a `Retry-After` header. This in-memory limit is per process and is not shared across multiple server instances, so production deployments should also enforce login throttling at a shared gateway or rate-limit store.
 
 ## Endpoints

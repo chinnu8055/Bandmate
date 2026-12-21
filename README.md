@@ -94,6 +94,7 @@ PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/bandmate
 JWT_SECRET=<replace-with-a-long-random-secret>
 JWT_EXPIRES_IN=1h
+CLIENT_URL=http://localhost:5173
 ```
 
 Keep `.env` private; do not commit real credentials or secrets.
@@ -105,7 +106,7 @@ npm install
 npm run dev
 ```
 
-The API listens on port `5000` by default. The backend permits the Vite development origin `http://localhost:5173` through CORS.
+The API listens on port `5000` by default. CORS allows the Vite development origin and the origin configured by `CLIENT_URL`.
 
 ### 2. Configure and run the frontend
 
@@ -130,6 +131,10 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. Create a musician or band account through the app to use authenticated features.
+
+### Deploy to Vercel
+
+Deploy the `server/` and `client/` directories as separate Vercel projects. Set `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN` (optional), and `CLIENT_URL` in the backend project's environment variables; `CLIENT_URL` must be the deployed frontend origin, such as `https://bandmate.vercel.app`. Set `VITE_API_BASE_URL` in the frontend project's environment variables to the deployed backend API URL ending in `/api`, such as `https://bandmate-api.vercel.app/api`. Vite embeds this value at build time, so redeploy the frontend after changing it. Keep credentials only in Vercel's environment settings, not in source files.
 
 ## API Overview
 
